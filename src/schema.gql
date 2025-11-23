@@ -1,0 +1,116 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type CompanyOutput {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+type UserOutputDto {
+  id: ID!
+  email: String!
+  name: String
+  phone: String
+  roles: [UserRole!]!
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+type AuthPayload {
+  accessToken: String!
+  user: UserOutputDto
+  company: CompanyOutput
+}
+
+type ProductOutput {
+  id: ID!
+  name: String!
+  description: String
+  price: Int!
+  stock: Int
+  imageUrl: String
+  ownerId: String!
+}
+
+type CategoryOutput {
+  id: ID!
+  name: String!
+  slug: String
+  description: String
+}
+
+type Query {
+  whoAmI: String!
+  products: [ProductOutput!]!
+  myProducts: [ProductOutput!]!
+  categoriesAll: [CategoryOutput!]!
+}
+
+type Mutation {
+  signUpCompany(input: SignUpCompanyInput!): AuthPayload!
+  signInCompany(input: SignInCompanyInput!): AuthPayload!
+  signUpUser(input: SignUpUserInput!): AuthPayload!
+  signInUser(input: SignInUserInput!): AuthPayload!
+  createProduct(input: CreateProductInput!): ProductOutput!
+  updateProduct(id: String!, input: UpdateProductInput!): ProductOutput!
+  deleteProduct(id: String!): Boolean!
+  createCategory(input: CreateCategoryInput!): CategoryOutput!
+  updateCategory(input: UpdateCategoryInput!): CategoryOutput!
+  removeCategory(id: String!): Boolean!
+}
+
+input SignUpCompanyInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input SignInCompanyInput {
+  email: String!
+  password: String!
+}
+
+input SignUpUserInput {
+  email: String!
+  password: String!
+  name: String
+}
+
+input SignInUserInput {
+  email: String!
+  password: String!
+}
+
+input CreateProductInput {
+  name: String!
+  description: String
+  price: Float!
+  stock: Int! = 0
+  images: [String!]! = []
+}
+
+input UpdateProductInput {
+  name: String
+  description: String
+  price: Float
+  stock: Int
+  images: [String!]
+}
+
+input CreateCategoryInput {
+  name: String!
+  slug: String
+  description: String
+}
+
+input UpdateCategoryInput {
+  id: ID!
+  name: String
+  slug: String
+  description: String
+}
